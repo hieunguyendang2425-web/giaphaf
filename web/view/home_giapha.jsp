@@ -1,4 +1,5 @@
-<%-- Đặt 2 dòng này ở trên cùng để đảm bảo file được xử lý là UTF-8 --%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%-- File: view/home_giapha.jsp --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -8,38 +9,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cây Gia Phả - Dòng Họ Nguyễn Đăng</title>
     
-    <%-- 
-        Dùng ${pageContext.request.contextPath} là cách làm đúng chuẩn của JSP
-        để đảm bảo link luôn đúng, bất kể tên project của bạn là gì.
-    --%>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css"> 
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles_v2.css"> 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 
 <body>
 
     <header class="main-header">
-        <div class="logo">Gia phả họ Nguyễn Đăng</div>
-        <div class="search-bar">
-            <input type="text" placeholder="🔍 Tìm kiếm thành viên..." class="search-input" id="searchInput">
-            <button class="voice-search">🎤</button>
-        </div>
-        
-        <nav class="main-nav">
-            <a href="${pageContext.request.contextPath}/view/home_giapha.jsp" class="active"><i class="fas fa-home"></i> Trang chủ</a>    
-            
-            <a href="#">Admin</a> 
-            
-            <a href="${pageContext.request.contextPath}/view/add_member.jsp">Thêm Thành Viên</a>
-            
-            </nav>
-    </header>
-    <main class="content-area tree-view">
-        <h1 class="text-center">Sơ đồ Cây Gia Phả</h1>
+        <div class="header-top">
+            <div class="logo" id="clan-title">Gia phả họ Nguyễn Đăng</div>
+            <%-- Đã thêm logic kiểm tra Session --%>
+            <nav class="main-nav">
+                <a href="${pageContext.request.contextPath}/home_giapha" class="active"><i class="fas fa-home"></i> Trang chủ</a>    
 
-        <div class="tree-diagram" id="treeDiagram">
-            <svg id="treeSvg" class="tree-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
-            <div class="tree-canvas" id="treeCanvas"></div>
+                <%-- Kiểm tra xem "adminUser" có trong session không --%>
+                <c:if test="${sessionScope.adminUser != null}">
+                    <%-- NẾU ĐÃ ĐĂNG NHẬP --%>
+                    <a href="${pageContext.request.contextPath}/admin">Admin</a> 
+                    <a href="${pageContext.request.contextPath}/logout">Đăng xuất (${sessionScope.adminUser.fullName})</a>
+                </c:if>
+                <c:if test="${sessionScope.adminUser == null}">
+                    <%-- NẾU CHƯA ĐĂNG NHẬP --%>
+                    <a href="${pageContext.request.contextPath}/view/login.jsp">Đăng nhập Admin</a>
+                </c:if>
+
+                <a href="${pageContext.request.contextPath}/view/add_member.jsp">Thêm Thành Viên</a>
+            </nav>
+        </div>
+        <div class="header-bottom">
+            <form class="search-form" id="search-form">
+                <input type="text" id="search-input" placeholder="Tìm kiếm thành viên..." class="search-input">
+                <button type="button" class="btn-search">🔍</button>
+            </form>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="member-count">...</span>
+                    <span class="stat-label">Thành viên</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="generation-count">...</span>
+                    <span class="stat-label">Số đời</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="content-area">
+        <h1 class="text-center" id="tree-title">Sơ đồ Cây Gia Phả</h1>
+        
+        <div class="tree-wrapper">
+            <div id="tree">
+                </div>
         </div>
         
         <div class="member-details-box" id="memberDetailsBox">
@@ -48,6 +68,8 @@
                 <h2 id="detailName"></h2>
                 </div>
             <div class="detail-right">
+                <span class="close-button" id="closeDetails">&times;</span>
+                
                 <h2>Thông tin chi tiết</h2>
                 <div class="detail-info">
                     <ul class="detail-list">
@@ -68,7 +90,7 @@
                 <p id="detailBio">Tiểu sử thành viên sẽ được hiển thị ở đây.</p>
             </div>
         </div>
-    </main>
+        </main>
 
     <script>
         const CONTEXT_PATH = "${pageContext.request.contextPath}";

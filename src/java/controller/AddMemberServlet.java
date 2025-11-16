@@ -1,6 +1,8 @@
 package controller;
 
+import com.giapha.dao.ThanhVienChoDuyetDAO;
 import com.giapha.dao.thanh_vienDao;
+import com.giapha.impl.ThanhVienChoDuyetDAOImpl;
 import com.giapha.impl.thanh_vienImpl;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
@@ -43,11 +45,13 @@ public class AddMemberServlet extends HttpServlet {
         p.setY(y);
         
         // 4. Gọi DAO để insert
-        thanh_vienDao dao = new thanh_vienImpl();
+        ThanhVienChoDuyetDAO dao = new ThanhVienChoDuyetDAOImpl();
+        
+        // 3. Hàm insert (giữ nguyên, nó sẽ tự động gọi DAO mới)
         dao.insert(p);
         
-        // 5. Chuyển hướng về trang chủ
-        response.sendRedirect(request.getContextPath() + "/home_giapha.jsp");
+        // 5. Chuyển hướng (thêm ?success=true để báo thành công)
+        response.sendRedirect(request.getContextPath() + "/view/add_member.jsp?success=true");
     }
 
 }

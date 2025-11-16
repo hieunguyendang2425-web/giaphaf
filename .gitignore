@@ -1,0 +1,19 @@
+# NetBeans project specific
+nbproject/private/
+nbproject/Package-*.bash
+nbproject/build-impl.xml
+nbproject/platform.properties
+
+# Generated directories
+build/
+dist/
+nbbuild/
+
+# User-specific settings
+*.user
+
+# Compiled Java classes
+*.class
+
+# Log files
+*.log

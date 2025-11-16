@@ -5,8 +5,7 @@ import java.util.List;
 
 public class thanh_vien {
     
-    // --- CÁC TRƯỜNG SẼ XUẤT HIỆN TRONG JSON ---
-    // (Bỏ 'transient' khỏi các trường này)
+    // === CÁC TRƯỜNG JSON (JavaScript cần) ===
     private int id;
     private String name;
     private String year;
@@ -15,16 +14,18 @@ public class thanh_vien {
     private List<Integer> childrenIds = new ArrayList<>();
     private int x;
     private int y;
+    
+    // SỬA LỖI: Bỏ 'transient' khỏi 2 trường này
+    // tree.js (v2) cần 2 trường này để tìm gốc (root)
+    private int id_cha;
+    private int id_me;
 
-    // --- CÁC TRƯỜNG DÙNG ĐỂ NẠP TỪ DATABASE ---
+    // === CÁC TRƯỜNG DATABASE (Chỉ Java dùng) ===
     // (Thêm 'transient' vào các trường này để Gson bỏ qua)
     private transient String ten;
     private transient String nam_sinh;
     private transient String gioi_tinh;
     private transient int id_vo_chong;
-    private transient int id_cha;
-    private transient int id_me;
-
     
     // Constructor rỗng
     public thanh_vien() {}
@@ -36,10 +37,10 @@ public class thanh_vien {
         this.year = this.nam_sinh;
         this.gender = this.gioi_tinh;
         this.spouseId = this.id_vo_chong;
+        // id, x, y, id_cha, id_me đã khớp tên nên không cần map
     }
     
-    // --- Getters và Setters ---
-    // (Bao gồm TẤT CẢ các trường, cả transient và không-transient)
+    // --- Getters và Setters (Cho TẤT CẢ các trường) ---
     
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -64,6 +65,13 @@ public class thanh_vien {
     
     public int getY() { return y; }
     public void setY(int y) { this.y = y; }
+
+    // Get/Set cho id_cha, id_me (KHÔNG CÓ transient)
+    public int getId_cha() { return id_cha; }
+    public void setId_cha(int id_cha) { this.id_cha = id_cha; }
+    
+    public int getId_me() { return id_me; }
+    public void setId_me(int id_me) { this.id_me = id_me; }
     
     // Get/Set cho các trường transient (dùng bởi DAO)
     public String getTen() { return ten; }
@@ -77,10 +85,4 @@ public class thanh_vien {
     
     public int getId_vo_chong() { return id_vo_chong; }
     public void setId_vo_chong(int id_vo_chong) { this.id_vo_chong = id_vo_chong; }
-    
-    public int getId_cha() { return id_cha; }
-    public void setId_cha(int id_cha) { this.id_cha = id_cha; }
-    
-    public int getId_me() { return id_me; }
-    public void setId_me(int id_me) { this.id_me = id_me; }
 }

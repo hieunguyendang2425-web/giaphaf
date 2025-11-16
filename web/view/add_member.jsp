@@ -1,3 +1,4 @@
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -5,9 +6,13 @@
 <head>
     <meta charset="UTF-8">
     <title>Thêm Thành Viên Mới</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css"> 
+    
+    <%-- SỬA LẠI: Dùng file CSS v2 --%>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles_v2.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
     <style>
-        /* Thêm style riêng cho form */
+        /* CSS cho form (Giữ nguyên) */
         .form-container {
             max-width: 600px;
             margin: 20px auto;
@@ -44,20 +49,64 @@
 </head>
 <body>
 
+    <%-- ============================================== --%>
+    <%-- === THAY THẾ TOÀN BỘ HEADER BẰNG CODE NÀY === --%>
+    <%-- ============================================== --%>
     <header class="main-header">
-         <div class="logo">Gia phả họ Nguyễn Đăng</div>
-         <nav class="main-nav">
-              <a href="${pageContext.request.contextPath}/view/home_giapha.jsp"><i class="fas fa-home"></i> Trang chủ</a>    
-              
-              <a href="#">Admin</a> <a href="${pageContext.request.contextPath}/view/add_member.jsp" class="active">Thêm Thành Viên</a>
-         </nav>
+        <div class="header-top">
+            <div class="logo" id="clan-title">Gia phả họ Nguyễn Đăng</div>
+            <%-- Đã thêm logic kiểm tra Session --%>
+            <nav class="main-nav">
+                <a href="${pageContext.request.contextPath}/home_giapha" class="active"><i class="fas fa-home"></i> Trang chủ</a>    
+
+                <%-- Kiểm tra xem "adminUser" có trong session không --%>
+                <c:if test="${sessionScope.adminUser != null}">
+                    <%-- NẾU ĐÃ ĐĂNG NHẬP --%>
+                    <a href="${pageContext.request.contextPath}/admin">Admin</a> 
+                    <a href="${pageContext.request.contextPath}/logout">Đăng xuất (${sessionScope.adminUser.fullName})</a>
+                </c:if>
+                <c:if test="${sessionScope.adminUser == null}">
+                    <%-- NẾU CHƯA ĐĂNG NHẬP --%>
+                    <a href="${pageContext.request.contextPath}/view/login.jsp">Đăng nhập Admin</a>
+                </c:if>
+
+                <a href="${pageContext.request.contextPath}/view/add_member.jsp">Thêm Thành Viên</a>
+            </nav>
+        </div>
+        <div class="header-bottom">
+            <%-- Thêm form tìm kiếm (nhưng làm mờ đi) --%>
+            <form class="search-form" id="search-form-disabled" style="opacity: 0.5;">
+                <input type="text" placeholder="Tìm kiếm..." class="search-input" disabled>
+                <button type="button" class="btn-search" disabled>🔍</button>
+            </form>
+             <%-- Thêm thống kê (nhưng làm mờ đi) --%>
+            <div class="stats" style="opacity: 0.5;">
+                <div class="stat-item">
+                    <span class="stat-value">...</span>
+                    <span class="stat-label">Thành viên</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">...</span>
+                    <span class="stat-label">Số đời</span>
+                </div>
+            </div>
+        </div>
     </header>
+    <%-- ============================================== --%>
+    <%-- === KẾT THÚC HEADER MỚI === --%>
+    <%-- ============================================== --%>
     
     <main class="content-area">
         <div class="form-container">
             <h1>Thêm thành viên mới</h1>
             
-            <form action="add-member" method="POST">
+            <%-- Thêm thông báo thành công (nếu có) --%>
+            <c:if test="${param.success == 'true'}">
+                <p style="color: green; font-weight: bold;">Đã gửi đề xuất thành công! Vui lòng chờ Admin duyệt.</p>
+            </c:if>
+
+            <%-- Form (Giữ nguyên, đã đúng) --%>
+            <form action="${pageContext.request.contextPath}/add-member" method="POST">
                 <div class="form-group">
                     <label for="ten">Họ và Tên:</label>
                     <input type="text" id="ten" name="ten" required>
@@ -94,7 +143,7 @@
                     <input type="number" id="y" name="y" value="100">
                 </div>
                 
-                <button type="submit" class="form-button">Lưu Thành Viên</button>
+                <button type="submit" class="form-button">Gửi Đề Xuất</button>
             </form>
         </div>
     </main>

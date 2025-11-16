@@ -1,0 +1,333 @@
+/* File: css/styles_v2.css */
+
+/* --- BIẾN MÀU VÀ FONT (TỪ CODE CŨ) --- */
+:root {
+    --primary-color: #2980b9;
+    --secondary-color: #f39c12;
+    --background-page: #fffbf5;
+    --text-dark: #333;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --font-family: 'Times New Roman', serif;
+    --node-border: #95a5a6;
+    
+    --line-color: #ccc;
+    --highlight-bg: #fffbe6;
+    --highlight-border: #f39c12;
+}
+
+/* --- BASE (TỪ CODE CŨ) --- */
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-page);
+    margin: 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+* { box-sizing: border-box; }
+
+/* --- HEADER MỚI (TÍCH HỢP TÌM KIẾM, THỐNG KÊ) --- */
+.main-header {
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-bottom: 3px solid var(--primary-color);
+    padding: 10px 30px;
+}
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.logo { font-size: 24px; font-weight: bold; color: var(--primary-color); }
+.main-nav { display: flex; align-items: center; gap: 10px; }
+.main-nav a { color: #555; text-decoration: none; padding: 8px 12px; border-radius: 6px; display: flex; align-items: center; gap: 8px; transition: background-color 0.2s; }
+.main-nav a:hover { background-color: #f0f0f0; }
+.main-nav a.active { color: var(--primary-color); font-weight: bold; }
+
+.header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.search-form {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    overflow: hidden;
+    background: #fff;
+    width: 350px;
+}
+.search-input { padding: 8px 15px; border: none; outline: none; width: 100%; }
+.btn-search {
+    border: none;
+    background: #f0f0f0;
+    padding: 0 15px;
+    cursor: pointer;
+}
+.stats { display: flex; gap: 20px; }
+.stat-item { text-align: right; }
+.stat-value { font-size: 20px; font-weight: bold; color: var(--primary-color); display: block; line-height: 1; }
+.stat-label { font-size: 14px; color: #555; }
+
+/* --- MAIN CONTENT & TITLE --- */
+.content-area { padding: 40px; max-width: 100%; margin: 0 auto; }
+.text-center { color: var(--primary-color); text-align:center; margin-bottom:30px; }
+
+/* --- CẤU TRÚC CÂY MỚI (FLEXBOX) --- */
+.tree-wrapper {
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    padding: 20px 0;
+}
+#tree {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100%;
+    padding: 20px;
+    gap: 40px; /* Khoảng cách giữa các thế hệ */
+}
+
+/* 1. Thế hệ (Hàng) */
+.generation {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px; /* Khoảng cách giữa các nhánh/cặp */
+    position: relative;
+}
+/* Đường kẻ ngang nối các nhánh (con) */
+.generation:nth-child(2)::before {
+    content: '';
+    position: absolute;
+    top: -20px; /* Nằm giữa 2 thế hệ */
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--line-color);
+}
+
+/* 2. Nhánh (1 gia đình con) */
+.branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    padding-top: 20px; /* Tạo không gian cho đường kẻ */
+}
+/* Đường kẻ dọc nối nhánh với đường ngang */
+.branch::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 1px;
+    height: 40px; /* Nối từ trên xuống cặp */
+    background: var(--line-color);
+}
+
+/* 3. Cặp vợ chồng */
+.couple {
+    display: flex;
+    gap: 10px;
+    position: relative;
+    align-items: center;
+}
+/* Đường kẻ nối vợ chồng */
+.marriage-line {
+    width: 20px;
+    height: 1px;
+    background: var(--line-color);
+}
+
+/* 4. Nhóm con */
+.children-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding-top: 20px; /* Khoảng cách cho đường kẻ */
+    position: relative;
+}
+/* Đường kẻ dọc từ cặp cha mẹ xuống nhóm con */
+.branch > .couple::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 1px;
+    height: 30px; /* Nối từ cặp cha mẹ xuống đường ngang của con */
+    background: var(--line-color);
+}
+/* Đường kẻ ngang nối các con */
+.children-group::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--line-color);
+}
+
+/* 5. Node con (cháu) */
+.child-node {
+    position: relative;
+    padding-top: 20px; /* Khoảng cách cho đường kẻ */
+}
+/* Đường kẻ dọc nối node con với đường ngang */
+.child-node::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 20px;
+    background: var(--line-color);
+}
+
+/* --- THẺ THÀNH VIÊN (MEMBER CARD) --- */
+.member {
+    width: 130px;
+    background: var(--card-bg);
+    border: 1px solid var(--node-border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+    cursor: pointer; /* Thêm con trỏ */
+}
+.member:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+.member .avatar {
+    margin: 0 auto 8px auto;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    color: #555;
+    overflow: hidden;
+}
+.person-avatar-v2 {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.member .name {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+.member .year {
+    font-size: 12px;
+    color: #666;
+}
+a.user, a.user:hover {
+    text-decoration: none;
+}
+/* Màu theo giới tính (từ code cũ) */
+.member.female { background: #fff8f8; border-color: #e83e8c; }
+.member.male { background: #f8faff; border-color: #0056b3; }
+
+/* --- CSS HIGHLIGHT & SEARCH (TỪ CODE MỚI) --- */
+/* Highlight */
+.dimmed {
+    opacity: 0.2;
+    filter: grayscale(80%);
+}
+.member.highlighted {
+    border-color: var(--highlight-border);
+    background: var(--highlight-bg);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+}
+
+/* Hiệu ứng Search */
+@keyframes pulse-once {
+    0% { transform: scale(1); box-shadow: var(--shadow); }
+    50% { transform: scale(1.05); box-shadow: 0 4px 20px rgba(243, 156, 18, 0.5); }
+    100% { transform: scale(1); box-shadow: var(--shadow); }
+}
+.pulse-once { animation: pulse-once 0.7s ease-out; }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+.shake { animation: shake 0.4s ease; }
+
+
+/* ============================================== */
+/* === THÊM MỚI: CSS CHO HỘP POPUP CHI TIẾT === */
+/* ============================================== */
+.member-details-box {
+    /* Ẩn ban đầu */
+    display: none; 
+    
+    /* Định vị để nổi lên trên */
+    position: fixed; 
+    z-index: 1000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* Giao diện */
+    width: 90%;
+    max-width: 800px;
+    background-color: #ffffff;
+    border: 2px solid var(--primary-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    
+    /* Layout bên trong */
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Khi active (JS thêm class) thì hiện lên */
+.member-details-box.active {
+    display: flex;
+}
+
+/* Nút đóng (x) */
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+.close-button:hover {
+    color: #333;
+}
+
+/* Bố cục bên trong (từ CSS v1) */
+.detail-left { text-align: center; flex-shrink: 0; width: 180px; }
+.detail-left img { width: 150px; height: 150px; border-radius: 50%; border: 5px solid var(--primary-color); object-fit: cover; margin-bottom: 10px; }
+.detail-right { flex-grow: 1; padding-left: 20px; border-left: 1px solid #eee; position: relative; } /* Thêm relative */
+.detail-right h2 { color: var(--primary-color); margin-top: 0; padding-bottom: 5px; border-bottom: 1px solid #eee; }
+.detail-info { background-color: #f7f9fc; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+ul.detail-list { list-style: none; padding: 0; margin: 0; }
+ul.detail-list li { margin-bottom: 8px; }
+
+/* Link Sửa (sẽ được JS thêm vào) */
+.edit-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-weight: bold;
+    cursor: pointer; /* Thêm con trỏ */
+}
